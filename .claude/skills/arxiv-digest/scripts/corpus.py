@@ -168,6 +168,16 @@ def write_summary(path, lib_name, papers, siblings, cfg, author_name=None, max_r
                      f"({len(papers) - len(not_mined)} mined, {len(not_mined)} excluded)")
     if cfg.get("keywords"):
         lines.append(f"- Keyword watchlist: {', '.join(cfg['keywords'])}")
+    if author_name:
+        nk = _name_key(author_name)
+        firsts = [r for r in papers_sorted if author_rank(r, nk) == 1]
+        if firsts:
+            lines += ["", f"## First-author anchors ({len(firsts)})", "",
+                      "_The user's own lead-author work: the primary lens for relevance and for every "
+                      "'why this matters to you' tie._", ""]
+            for r in firsts:
+                ax = f" · arXiv:{r['arxiv_id']}" if r.get("arxiv_id") else ""
+                lines.append(f"- **{r.get('year') or '?'}** · {r.get('title') or '(untitled)'}{ax}")
     lines += ["", "## Papers (most recent first)", ""]
     for r in papers_sorted:
         yr = r.get("year") or "?"
