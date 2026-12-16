@@ -6,6 +6,28 @@
 - Radar restricted to lead-author papers: **Shen, Xuejian** within the top **2** authors (25 mined, 66 excluded)
 - Keyword watchlist: galaxy formation theory, self-interacting dark matter, high-redshift galaxies, hubble tension, hydrodynamic simulations
 
+## First-author anchors (17)
+
+_The user's own lead-author work: the primary lens for relevance and for every 'why this matters to you' tie._
+
+- **2026** · The Lumina Project: The Demographics of Active Galactic Nuclei from Quasars to Little Red Dots at $z\geq 3$ · arXiv:2605.24112
+- **2026** · The THESAN-ZOOM project: star formation efficiencies in high-redshift galaxies · arXiv:2503.01949
+- **2025** · The Cosmic Rush Hour: Rapid Formation of Bright, Massive, Disky, Star-Forming Galaxies as Signatures of Early-Universe Physics · arXiv:2509.19427
+- **2024** · The THESAN project: galaxy sizes during the epoch of reionization · arXiv:2402.08717
+- **2024** · Early galaxies and early dark energy: a unified solution to the hubble tension and puzzles of massive bright galaxies revealed by JWST · arXiv:2406.15548
+- **2024** · Dissipative Dark Matter on FIRE. II. Observational Signatures and Constraints from Local Dwarf Galaxies · arXiv:2206.05327
+- **2024** · Understanding galaxy formation at cosmic dawn
+- **2024** · Disruption of Dark Matter Minihalos in the Milky Way Environment: Implications for Axion Miniclusters and Early Matter Domination · arXiv:2207.11276
+- **2024** · THESAN-HR: galaxies in the Epoch of Reionization in warm dark matter, fuzzy dark matter, and interacting dark matter · arXiv:2304.06742
+- **2023** · The impact of UV variability on the abundance of bright galaxies at z ≥ 9 · arXiv:2305.05679
+- **2023** · Explore the Nature of Dark Matter in the Context of Galaxy Formation
+- **2022** · X-ray morphology of cluster-mass haloes in self-interacting dark matter · arXiv:2202.00038
+- **2022** · Dissipative Dark Matter on FIRE: Structural and kinematic properties of dwarf galaxies and observational constraints
+- **2022** · High-redshift predictions from IllustrisTNG - III. Infrared luminosity functions, obscured star formation, and dust temperature of high-redshift galaxies · arXiv:2104.12788
+- **2021** · Dissipative dark matter on FIRE - I. Structural and kinematic properties of dwarf galaxies · arXiv:2102.09580
+- **2020** · High-redshift JWST predictions from IllustrisTNG: II. Galaxy line and continuum spectral indices and dust attenuation curves · arXiv:2002.10474
+- **2020** · The bolometric quasar luminosity function at z = 0-7 · arXiv:2001.02696
+
 ## Papers (most recent first)
 
 - **2026** · Silverman +10 · Mergers Matter: Gravothermal Collapse in Dwarf Halos with Self-Interacting Dark Matter  _( not mined — author rank )_

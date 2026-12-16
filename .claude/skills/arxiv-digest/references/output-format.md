@@ -2,36 +2,54 @@
 
 ## The digest structure
 
-Assemble in this order — most actionable first, so a glance at the top of the Slack message is
-already useful:
+Three Slack messages: a **glance card** (parent) and two threaded replies. The card is the only part
+read every morning, so it carries decisions, not prose.
+
+### 1 · Parent: the glance card (≤ ~700 characters, no paragraphs)
 
 ```
-:newspaper: arXiv digest · <Weekday>, <Date>
-<N> new in {astro-ph.GA, astro-ph.CO, ...} · <D> worth a close read · <R> citation-radar flags
-
-━━ :radar: Missed-citation radar ━━            ← only if there are vetted alerts
-• <New paper, first author + short title> cites <sibling> (your contemporary on <topic>)
-  but not your *<your paper short title>* (<year>). → <arxiv link>
-  _soft flag:_ <a borderline lead, clearly labelled — loose topical link or different probe>
-
-━━ :mag: Worth reading closely ━━               ← the deep set (top_n_deep_read)
-*1. <Title>*  — <First Author> et al. (<arxiv id>)  <link>
-<3–5 sentence abstract-style summary: the actual result + evidence + key number + caveat.>
-*Why this matters to you:* <specific tie to the user's work — a method, object, regime, or claim.>
-
-*2. <Title>* ...
-
-━━ :page_facing_up: Also on your radar ━━        ← one-liners, optionally grouped by sub-theme
-*High-z galaxies* — <Author> (<id>): <one sentence>. <link>
-*SIDM* — <Author> (<id>): <one sentence>. <link>
-
-━━ notes ━━                                      ← only if relevant
-<caveats: ADS reference lag meant radar skipped K papers; no token; thin day; etc.>
+:newspaper: *arXiv · <Wkday> <Mon D>* — <N> new · <K> for you · radar: <F flag(s) | quiet>
+:rotating_light: *Radar:* <First Author> (<link|id>) cites <Sibling author+yr> for <the claim, ≤10 words>, not your *<short title>*.   ← one line per FLAG; omit the line on quiet days
+*Top picks*
+1. <<link>|<Short title, ≤8 words>> — <result, ≤15 words>. _↳ <your first-author short title>_
+2. …
+3. …
+_<D> full reads + <M> more in thread_ :thread:
 ```
 
-Deep summaries are **adaptive**: ~4–6 sentences for a core-lane paper, ~2–3 for an adjacent one.
-Lead each with the *result*, not the setup. Links are `https://arxiv.org/abs/<id>`. Use the user's
-own short titles for their papers in radar lines so they recognize them instantly.
+Rules for the card:
+- At most `top_picks_in_parent` (default 3) picks, **fewer on thin days** (never pad).
+- Each pick is one line: shortened title, the result (not the setup), and which of the user's
+  papers it bears on (first-author short title; `↳ group work` if only co-author).
+- No headline paragraph, no "themes of the day", no dropped-radar accounting, no caveats.
+  Those all go in the thread.
+- Nothing cleared the floor → the card is two lines: counts + "nothing in your lanes today".
+
+### 2 · Thread reply A: deep reads
+
+```
+*1. <Title>* — <First Author> et al. <<link>|<arxiv id>>
+<2–4 sentences: result + key number + evidence + main caveat.  Adjacent papers: 1–2 sentences.>
+_↳ For you:_ <one sentence naming the specific first-author paper (short title, arXiv id) and the concrete tie — supports / challenges / testable with>.
+
+*2. …*
+```
+
+Mark abstract-only reads inline (`_(abstract + intro only)_`).
+
+### 3 · Thread reply B: everything else
+
+```
+*Also relevant* (abstract-level)
+• <Author> (<<link>|<id>>): <one sentence>.            ← group by sub-theme only if > 6
+_radar: <L> leads → <F> flags (<why the rest dropped, ≤1 line>)_
+_notes: <caveats only if any: skipped refs, abstract-only reads, no token, thin day>_
+```
+
+Use the user's own short titles for their papers so they recognize them instantly
+(e.g. *Lumina AGN demographics*, *THESAN-ZOOM SFE*, *Cosmic Rush Hour*, *EDE + early galaxies*,
+*UV variability at z≥9*, *THESAN-HR alt-DM*, *THESAN sizes*, *dissipative DM on FIRE*,
+*minihalo disruption*). Links are `https://arxiv.org/abs/<id>`.
 
 ## Slack mechanics
 
@@ -50,17 +68,15 @@ Canvas attempt and deliver as threaded messages directly.
 
 **Length.** Slack messages cap around 4000–5000 characters; a full digest with 10 deep reads will
 exceed that. Two good options:
-- **Canvas (preferred for the full digest):** `slack_create_canvas` titled `arXiv digest · <date>`
-  with the entire briefing in markdown, then `slack_send_message` a short DM — the headline counts +
-  the radar flags + the deep-read *titles* — linking to the canvas. Best reading experience, no
-  truncation.
-- **Threaded messages:** send the headline + radar + deep set as the parent message (trimming if
-  needed), then post the one-liners as a threaded reply. Simpler, no canvas.
+- **Canvas (paid workspaces only):** `slack_create_canvas` titled `arXiv digest · <date>` with
+  thread replies A+B in markdown, and the glance card as the DM linking to it.
+- **Threaded messages (default):** glance card as the parent, then reply A, then reply B in its
+  thread (`thread_ts` = the parent's ts). If reply A exceeds ~4000 chars, split it in two.
 
 Pick based on what's available; if canvas creation fails, fall back to threaded messages. Use Slack
 *mrkdwn* (`*bold*`, `_italic_`, `<url|text>`) — not full Markdown — in messages.
 
 **Idempotency for the scheduled run.** Before posting, you may check the target for an existing
-"arXiv digest · <date>" to avoid double-posting if the cron fires twice. If found, update/skip
+"arXiv · <Wkday> <Mon D>" card to avoid double-posting if the cron fires twice. If found, update/skip
 rather than duplicate.
 ```

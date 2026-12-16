@@ -1,6 +1,10 @@
 {
   "ads_library_id": "2hvI1lT2Txm315CD1U2fUg",
-  "arxiv_categories": ["astro-ph.GA", "astro-ph.CO", "astro-ph.HE"],
+  "arxiv_categories": [
+    "astro-ph.GA",
+    "astro-ph.CO",
+    "astro-ph.HE"
+  ],
   "keywords": [
     "galaxy formation theory",
     "self-interacting dark matter",
@@ -9,11 +13,13 @@
     "hydrodynamic simulations"
   ],
   "authors_watchlist": [],
-  "top_n_deep_read": 10,
+  "top_n_deep_read": 6,
   "author_name": "Shen, Xuejian",
   "sibling_max_author_rank": 2,
+  "radar_max_author_rank": 1,
   "sibling_window_years": 1,
   "sibling_rows": 25,
   "lookback_days": 1,
-  "slack_target": "self-dm"
+  "slack_target": "self-dm",
+  "top_picks_in_parent": 3
 }
